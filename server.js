@@ -33,13 +33,16 @@ const path = require("path");
 const { Server } = require("socket.io");
 
 const app = express();
+const PORT = process.env.PORT || 8800;
+
 const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.static(path.resolve("./public")));
+app.listen(PORT, () => console.log(`Server started at PORT: ${PORT}`));
 
 app.get("/", (req, res) => {
-    return res.sendFile("/public/index.html");
+    return res.sendFile(path.join(__dirname, "public", "app.html"));
 });
 
 // Socket.IO
@@ -63,6 +66,6 @@ io.on("connection", (socket) => {
 });
 
 // Start Server
-server.listen(9099, () => {
-    console.log("🚀 Server started at http://localhost:9099");
-});
+// server.listen(9099, () => {
+//     console.log("🚀 Server started at http://localhost:9099");
+// });
